@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Duo Git Dashboard · Windows 多仓库管理工具</title>
+  <meta name="description" content="在一个窗口里查看多个本地 Git 仓库的分支、改动与同步状态。浏览提交图，对比差异，管理工作树。下载 Windows x64 安装包。">
+  <meta name="theme-color" content="#0f1016">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="assets/icon.png">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/app.js" defer></script>
+</head>
+<body id="top">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="3"/><circle cx="6" cy="19" r="3"/><circle cx="18" cy="8" r="3"/><path d="M6 8v8m12-5c0 5-12 2-12 6"/></symbol>
+    <symbol id="repo" viewBox="0 0 24 24"><path d="M5 19V6a3 3 0 0 1 3-3h11v14H7.5a2 2 0 1 0 0 4H9m7 0h3v-4M9 7h6"/></symbol>
+    <symbol id="compare" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16M6 12h3m6 0h3m-1.5-1.5v3"/></symbol>
+    <symbol id="layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+    <symbol id="sync" viewBox="0 0 24 24"><path d="M3 10a9 9 0 0 1 16-4l2 3m0-6v6h-6m6 5a9 9 0 0 1-16 4l-2-3m0 6v-6h6"/></symbol>
+  </svg>
+  <header class="wrap">
+    <a class="brand" href="#top"><img src="assets/icon.png" alt="" width="32" height="32">Duo Git Dashboard</a>
+    <nav aria-label="主导航">
+      <a href="#features">功能</a>
+      <a href="#install">安装</a>
+      <a href="#faq">常见问题</a>
+      <a class="external" href="https://github.com/duoduo-techlab/duo-git-dashboard-release">GitHub <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <p class="meta">Windows x64 <span id="release">最新稳定版</span></p>
+        <h1>一眼看清<br>每个仓库的状态</h1>
+        <p class="intro">在一个窗口里查看多个本地 Git 仓库的当前分支、未提交的改动，以及本地与上游相差的提交数。</p>
+        <div class="actions">
+          <a id="download" class="primary" href="https://github.com/duoduo-techlab/duo-git-dashboard-release/releases/latest/download/DuoGitDashboard-win-Setup.exe">
+            <svg viewBox="0 0 20 20" fill="currentColor" stroke="none" aria-hidden="true"><path d="M1 1h8.3v8.3H1zm9.7 0H19v8.3h-8.3zM1 10.7h8.3V19H1zm9.7 0H19V19h-8.3z"/></svg>
+            下载 Windows 版
+          </a>
+          <a class="external" href="https://github.com/duoduo-techlab/duo-git-dashboard-release/releases">所有版本 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+        <p class="note">需要 Git for Windows <span>·</span> 安装后自动检查更新</p>
+      </div>
+
+      <figure aria-label="使用示例数据的应用界面预览">
+        <svg class="tracks" viewBox="0 0 740 510" fill="none" aria-hidden="true">
+          <path d="M0 75h97c90 0 56-55 146-55h225c75 0 58 58 133 58h139M0 398h740"/>
+          <path d="M0 108h135c90 0 56-56 146-56h215c75 0 58 58 133 58h111M0 365h740"/>
+          <circle cx="272" cy="20" r="5"/><circle cx="431" cy="20" r="5"/>
+        </svg>
+        <fieldset>
+          <legend>切换预览</legend>
+          <input type="radio" name="preview" id="list" checked><label for="list">仓库列表</label>
+          <input type="radio" name="preview" id="graph"><label for="graph">提交历史</label>
+          <input type="radio" name="preview" id="diff"><label for="diff">差异对比</label>
+          <div class="window">
+            <div class="bar">
+              <img src="assets/icon.png" alt="" width="18" height="18">duo-git-dashboard
+              <span aria-hidden="true">─　 □　 ×</span>
+            </div>
+            <div class="list">
+              <div class="sidebar">
+                <b>＋ 添加目录</b>
+                <small>仓库状态</small>
+                <span>全部仓库 <em>5</em></span>
+                <span>需关注 <em>3</em></span>
+                <span>有改动 <em>1</em></span>
+                <span>待拉取 <em>1</em></span>
+                <span>待推送 <em>1</em></span>
+                <span>已同步 <em>2</em></span>
+              </div>
+              <table>
+                <thead><tr><th>仓库</th><th>当前分支</th><th>状态</th></tr></thead>
+                <tbody>
+                  <tr><th><svg aria-hidden="true"><use href="#repo"/></svg>orbit-web</th><td><svg aria-hidden="true"><use href="#branch"/></svg>feat/search</td><td><span class="changed">3 项待提交</span></td></tr>
+                  <tr><th><svg aria-hidden="true"><use href="#repo"/></svg>orbit-api</th><td><svg aria-hidden="true"><use href="#branch"/></svg>main</td><td><span class="incoming">待拉取 2</span></td></tr>
+                  <tr><th><svg aria-hidden="true"><use href="#repo"/></svg>ui-kit</th><td><svg aria-hidden="true"><use href="#branch"/></svg>fix/tabs</td><td><span class="outgoing">待推送 1</span></td></tr>
+                  <tr><th><svg aria-hidden="true"><use href="#repo"/></svg>docs</th><td><svg aria-hidden="true"><use href="#branch"/></svg>main</td><td><span>已同步</span></td></tr>
+                  <tr><th><svg aria-hidden="true"><use href="#repo"/></svg>studio-cli</th><td><svg aria-hidden="true"><use href="#branch"/></svg>main</td><td><span>已同步</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="graph">
+              <p>orbit-web <span>Git Graph</span></p>
+              <div>
+                <svg viewBox="0 0 64 240" fill="none" aria-hidden="true">
+                  <path d="M16 24v216"/>
+                  <path stroke="#69d9b4" d="M16 24c0 19 31 12 31 48v48c0 28-31 20-31 48"/>
+                  <circle cx="16" cy="24" r="6" fill="#1d2029"/>
+                  <g fill="#69d9b4" stroke="none"><circle cx="47" cy="72" r="6"/><circle cx="47" cy="120" r="6"/></g>
+                  <g fill="currentColor"><circle cx="16" cy="168" r="5"/><circle cx="16" cy="216" r="5"/></g>
+                </svg>
+                <ol>
+                  <li><code>7a5d1ec</code>合并导航栏样式调整 <b>main</b></li>
+                  <li><code>43d0b67</code>优化菜单的键盘操作</li>
+                  <li><code>1bac915</code>更新导航栏的间距</li>
+                  <li><code>dd0c7ab</code>修复空列表提示</li>
+                  <li><code>c306fd2</code>添加首页布局</li>
+                </ol>
+              </div>
+            </div>
+            <div class="diff">
+              <p>orbit-web <span>HEAD → 工作区</span></p>
+              <div>
+                <code>search.ts</code>
+                <code>  const term = input.trim();</code>
+                <code>- return items.filter(item =&gt;</code>
+                <code>-   item.name.includes(term));</code>
+                <code>+ const query = term.toLowerCase();</code>
+                <code>+ return items.filter(item =&gt;</code>
+                <code>+   item.name.toLowerCase().includes(query));</code>
+              </div>
+            </div>
+          </div>
+        </fieldset>
+      </figure>
+    </section>
+
+    <section id="features" aria-label="功能">
+      <article>
+        <svg aria-hidden="true"><use href="#layers"/></svg>
+        <h2>按状态找仓库</h2>
+        <p>选中「需关注」，只看有改动、未同步或操作失败的项目。也可以按标签筛选，按 <kbd>Ctrl + K</kbd> 搜索分支和路径。</p>
+      </article>
+      <article>
+        <svg aria-hidden="true"><use href="#compare"/></svg>
+        <h2>从提交追到每一行</h2>
+        <p>双击仓库，沿着提交图查看分支和合并记录。选两个版本逐行对比，或把已跟踪文件的改动导出成补丁。</p>
+      </article>
+      <article>
+        <svg aria-hidden="true"><use href="#sync"/></svg>
+        <h2>按仓库开启自动快进</h2>
+        <p>定期获取远端状态。开启自动快进后，只有工作区干净、当前分支仅落后上游时才会快进。推送始终由你确认。</p>
+      </article>
+    </section>
+
+    <section id="install" class="section">
+      <h2>安装与上手</h2>
+      <ol>
+        <li><h3>准备 Git</h3><p>在 Windows x64 上安装 <a href="https://git-scm.com/download/win">Git for Windows</a>。打开终端，运行 <code>git --version</code> 确认能看到版本号。</p></li>
+        <li><h3>运行安装包</h3><p>从 <a href="https://github.com/duoduo-techlab/duo-git-dashboard-release/releases/latest">最新版本</a> 下载并运行 <code>DuoGitDashboard-win-Setup.exe</code>。安装包已包含 .NET 运行时。如果旧版仍在运行，请先从托盘退出。</p></li>
+        <li><h3>添加第一个项目</h3><p>点击「添加目录」，或把包含多个项目的文件夹拖进窗口。勾选要管理的仓库，按 <kbd>F5</kbd> 就能刷新全部状态。</p></li>
+      </ol>
+    </section>
+
+    <section id="faq" class="section">
+      <h2>常见问题</h2>
+      <div>
+        <details>
+          <summary>可以在不切换当前分支的情况下处理另一个任务吗？</summary>
+          <p>可以。双击仓库，进入 Worktree 页面，选择起始分支和一个空目录，创建独立工作树。原来的工作区和未提交改动会保留。</p>
+        </details>
+        <details>
+          <summary>仓库列表和设置保存在哪里？</summary>
+          <p>保存在本机的 <code>%LOCALAPPDATA%\GitDashboard</code>。远端获取和推送使用各仓库已有的 Git 配置。</p>
+        </details>
+        <details>
+          <summary>为什么关闭窗口后程序还在运行？</summary>
+          <p>关闭窗口会收起到系统托盘，方便继续检查仓库状态。右键托盘图标，选择「退出」即可结束程序。</p>
+        </details>
+        <details>
+          <summary>如何获取新版本？</summary>
+          <p>安装版会在后台检查和下载更新。下载完成后，在窗口底部或托盘菜单点击「重启并安装」。普通退出不会安装更新。需要手动安装时，可从 <a href="https://github.com/duoduo-techlab/duo-git-dashboard-release/releases">GitHub Releases</a> 下载安装包。</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <a class="brand" href="#top"><img src="assets/icon.png" alt="" width="22" height="22">Duo Git Dashboard</a>
+    <a class="external" href="https://github.com/duoduo-techlab/duo-git-dashboard-release/issues">反馈问题 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+  </footer>
+</body>
+</html>
