@@ -1,0 +1,57 @@
+name: Publish download page
+
+on:
+  push:
+    branches: [main]
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Render the current stable version and download size
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p site/assets
+          cp assets/icon.png assets/style.css site/assets/
+          gh release view --repo "$GITHUB_REPOSITORY" --json tagName,assets > release.json
+          python3 - <<'PY'
+          import json, pathlib, re
+
+          release = json.loads(pathlib.Path("release.json").read_text())
+          version = release["tagName"]
+          if not re.fullmatch(r"v[0-9]+\.[0-9]+\.[0-9]+", version):
+              raise ValueError("Unexpected release tag")
+          setup = next(a for a in release["assets"] if a["name"] == "DuoGitDashboard-win-Setup.exe")
+          label = f"{version} · {setup['size'] / 1048576:.1f} MiB"
+          html = pathlib.Path("index.html").read_text()
+          marker = '<span id="release">最新稳定版</span>'
+          if html.count(marker) != 1:
+              raise ValueError("Missing version label")
+          pathlib.Path("site/index.html").write_text(html.replace(marker, f'<span id="release">{label}</span>'))
+          PY
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
